@@ -1,0 +1,13 @@
+Date,day_of_week,Total,partial_observed_sum,expected_hours,observed_hours,missing_hours,structural_dst_na_hours,daily_coverage_ratio,is_complete_day,missing_reason
+2023-03-12,Sunday,705.0,705.0,23,23,0,1,1.0,True,none
+2023-04-18,Tuesday,,1215.0,24,13,11,0,0.5417,False,raw_sensor_missing_gap
+2024-03-10,Sunday,489.0,489.0,23,23,0,1,1.0,True,none
+2025-03-09,Sunday,868.0,868.0,23,23,0,1,1.0,True,none
+2026-03-08,Sunday,1143.0,1143.0,23,23,0,1,1.0,True,none
+2026-11-12,Thursday,,3897.0,24,23,1,0,0.9583,False,suspected_zero_outage_or_boundary
+2026-11-13,Friday,,0.0,24,0,24,0,0.0,False,suspected_zero_outage_or_boundary
+2026-11-14,Saturday,,0.0,24,0,24,0,0.0,False,suspected_zero_outage_or_boundary
+2026-11-15,Sunday,,0.0,24,0,24,0,0.0,False,suspected_zero_outage_or_boundary
+2026-11-16,Monday,,0.0,24,0,24,0,0.0,False,suspected_zero_outage_or_boundary
+2026-11-17,Tuesday,,0.0,24,0,24,0,0.0,False,suspected_zero_outage_or_boundary
+2026-11-18,Wednesday,,1665.0,24,10,14,0,0.4167,False,suspected_zero_outage_or_boundary

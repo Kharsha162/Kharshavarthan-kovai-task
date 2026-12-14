@@ -1,0 +1,224 @@
+{
+  "source_dataset": "fremont_bridge_total_only.csv",
+  "directional_columns_excluded": true,
+  "historical_period": {
+    "start_date": "2023-01-01",
+    "end_date": "2026-11-30",
+    "total_calendar_days": 1430,
+    "one_row_per_calendar_day": true,
+    "complete_days_count": 1422,
+    "incomplete_days_count": 8,
+    "daily_completeness_pct": 99.4406
+  },
+  "hourly_coverage_accounting": {
+    "expected_hourly_rows_in_grid": 34320,
+    "missing_hourly_timestamps": 0,
+    "duplicate_hourly_timestamps": 0,
+    "expected_valid_non_dst_hours": 34316,
+    "observed_valid_non_dst_hours": 34170,
+    "missing_non_dst_hours": 146,
+    "structural_dst_spring_forward_na_hours": 4,
+    "dst_fall_back_combined_days": 4,
+    "timezone_and_dst_representation": "Timezone-naive America/Los_Angeles local clock timestamps. Spring-forward 02:00 AM placeholders (4 hours across 4 Sundays) are ignored by setting expected_hours=23 so valid spring-forward days remain complete. Fall-back 01:00 AM single combined rows (4 Sundays) are included in daily sums."
+  },
+  "incomplete_days_breakdown": [
+    {
+      "Date": "2023-04-18",
+      "day_of_week": "Tuesday",
+      "expected_hours": 24,
+      "observed_hours": 13,
+      "missing_hours": 11,
+      "daily_coverage_ratio": 0.5417,
+      "partial_observed_sum_excluded": 1215.0,
+      "missing_reason": "raw_sensor_missing_gap"
+    },
+    {
+      "Date": "2026-11-12",
+      "day_of_week": "Thursday",
+      "expected_hours": 24,
+      "observed_hours": 23,
+      "missing_hours": 1,
+      "daily_coverage_ratio": 0.9583,
+      "partial_observed_sum_excluded": 3897.0,
+      "missing_reason": "suspected_zero_outage_or_boundary"
+    },
+    {
+      "Date": "2026-11-13",
+      "day_of_week": "Friday",
+      "expected_hours": 24,
+      "observed_hours": 0,
+      "missing_hours": 24,
+      "daily_coverage_ratio": 0.0,
+      "partial_observed_sum_excluded": 0.0,
+      "missing_reason": "suspected_zero_outage_or_boundary"
+    },
+    {
+      "Date": "2026-11-14",
+      "day_of_week": "Saturday",
+      "expected_hours": 24,
+      "observed_hours": 0,
+      "missing_hours": 24,
+      "daily_coverage_ratio": 0.0,
+      "partial_observed_sum_excluded": 0.0,
+      "missing_reason": "suspected_zero_outage_or_boundary"
+    },
+    {
+      "Date": "2026-11-15",
+      "day_of_week": "Sunday",
+      "expected_hours": 24,
+      "observed_hours": 0,
+      "missing_hours": 24,
+      "daily_coverage_ratio": 0.0,
+      "partial_observed_sum_excluded": 0.0,
+      "missing_reason": "suspected_zero_outage_or_boundary"
+    },
+    {
+      "Date": "2026-11-16",
+      "day_of_week": "Monday",
+      "expected_hours": 24,
+      "observed_hours": 0,
+      "missing_hours": 24,
+      "daily_coverage_ratio": 0.0,
+      "partial_observed_sum_excluded": 0.0,
+      "missing_reason": "suspected_zero_outage_or_boundary"
+    },
+    {
+      "Date": "2026-11-17",
+      "day_of_week": "Tuesday",
+      "expected_hours": 24,
+      "observed_hours": 0,
+      "missing_hours": 24,
+      "daily_coverage_ratio": 0.0,
+      "partial_observed_sum_excluded": 0.0,
+      "missing_reason": "suspected_zero_outage_or_boundary"
+    },
+    {
+      "Date": "2026-11-18",
+      "day_of_week": "Wednesday",
+      "expected_hours": 24,
+      "observed_hours": 10,
+      "missing_hours": 14,
+      "daily_coverage_ratio": 0.4167,
+      "partial_observed_sum_excluded": 1665.0,
+      "missing_reason": "suspected_zero_outage_or_boundary"
+    }
+  ],
+  "complete_daily_total_summary": {
+    "count": 1422,
+    "sum": 4041984.0,
+    "mean": 2842.46,
+    "median": 2726.5,
+    "std": 1309.47,
+    "min": 105.0,
+    "max": 6755.0
+  },
+  "holiday_data_check": {
+    "Veterans Day": {
+      "threshold_pct": -25.0,
+      "evaluated_occurrences": 4,
+      "weekday_occurrences": 3,
+      "weekday_median_pct_change": -11.9,
+      "weekday_mean_pct_change": -16.76,
+      "share_weekdays_exceeding_threshold": 0.33,
+      "added_to_holiday_table": false,
+      "by_year": [
+        {
+          "year": 2023,
+          "date": "2023-11-11",
+          "day_of_week": "Saturday",
+          "is_weekday": false,
+          "observed_total": 1127.0,
+          "reference_same_weekday_median": 1367.0,
+          "reference_days_n": 8,
+          "pct_change_vs_reference": -17.56
+        },
+        {
+          "year": 2024,
+          "date": "2024-11-11",
+          "day_of_week": "Monday",
+          "is_weekday": true,
+          "observed_total": 1349.0,
+          "reference_same_weekday_median": 2176.5,
+          "reference_days_n": 8,
+          "pct_change_vs_reference": -38.02
+        },
+        {
+          "year": 2025,
+          "date": "2025-11-11",
+          "day_of_week": "Tuesday",
+          "is_weekday": true,
+          "observed_total": 2919.0,
+          "reference_same_weekday_median": 2929.5,
+          "reference_days_n": 8,
+          "pct_change_vs_reference": -0.36
+        },
+        {
+          "year": 2026,
+          "date": "2026-11-11",
+          "day_of_week": "Wednesday",
+          "is_weekday": true,
+          "observed_total": 3702.0,
+          "reference_same_weekday_median": 4202.0,
+          "reference_days_n": 4,
+          "pct_change_vs_reference": -11.9
+        }
+      ]
+    },
+    "Wednesday Before Thanksgiving": {
+      "threshold_pct": -25.0,
+      "evaluated_occurrences": 4,
+      "weekday_occurrences": 4,
+      "weekday_median_pct_change": -32.98,
+      "weekday_mean_pct_change": -38.31,
+      "share_weekdays_exceeding_threshold": 1.0,
+      "added_to_holiday_table": true,
+      "by_year": [
+        {
+          "year": 2023,
+          "date": "2023-11-22",
+          "day_of_week": "Wednesday",
+          "is_weekday": true,
+          "observed_total": 1707.0,
+          "reference_same_weekday_median": 2494.5,
+          "reference_days_n": 8,
+          "pct_change_vs_reference": -31.57
+        },
+        {
+          "year": 2024,
+          "date": "2024-11-27",
+          "day_of_week": "Wednesday",
+          "is_weekday": true,
+          "observed_total": 1522.0,
+          "reference_same_weekday_median": 2320.0,
+          "reference_days_n": 7,
+          "pct_change_vs_reference": -34.4
+        },
+        {
+          "year": 2025,
+          "date": "2025-11-26",
+          "day_of_week": "Wednesday",
+          "is_weekday": true,
+          "observed_total": 1686.0,
+          "reference_same_weekday_median": 2361.0,
+          "reference_days_n": 8,
+          "pct_change_vs_reference": -28.59
+        },
+        {
+          "year": 2026,
+          "date": "2026-11-25",
+          "day_of_week": "Wednesday",
+          "is_weekday": true,
+          "observed_total": 1577.0,
+          "reference_same_weekday_median": 3817.0,
+          "reference_days_n": 2,
+          "pct_change_vs_reference": -58.68
+        }
+      ]
+    }
+  },
+  "missing_value_methodology_and_limitations": {
+    "daily_target_rule": "A calendar day receives a valid daily Total only when 100% of expected non-DST hours are observed (23 hours on spring-forward dates, 24 hours otherwise). Incomplete days have Total=NaN so partial sums (1,215 on 2023-04-18, 3,897 on 2026-11-12, 1,665 on 2026-11-18) are never mistaken for complete observed targets.",
+    "fold_specific_imputation_rule": "No global EDA interpolation, directional East+West reconstruction, or centered rolling statistics are used. Inside each forecasting fold (data <= origin), missing (NaN) and holiday days in MODEL INPUTS ONLY are filled via clean_lag7(t): y(t-7), falling back to t-14, t-21, ... when the lag day is a holiday or NaN. Validation and backtest metrics are evaluated strictly on genuinely observed complete days (is_valid_eval_target=True).",
+    "limitations": "8 historical days are incomplete (2023-04-18, 2026-11-12, 2026-11-13, 2026-11-14, 2026-11-15, 2026-11-16, 2026-11-17, 2026-11-18). Because Nov 12-18 falls 13-19 days before Dec 1, 2026, lag-14 for Dec 1-2 and lag-21 for Dec 3-7 rely on fold-local clean_lag7 fallback values rather than direct readings."
+  }
+}

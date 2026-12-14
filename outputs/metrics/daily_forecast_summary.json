@@ -1,0 +1,273 @@
+{
+  "selected_model": "xgboost_recursive__full_history",
+  "selected_model_family": "xgboost",
+  "selected_model_variant": "recursive_7d_log1p",
+  "selected_training_window": "full_history",
+  "model_parameters": {
+    "backend": "xgboost",
+    "target_transform": "log1p",
+    "forecasting_strategy": "recursive_7_day",
+    "n_estimators": 250,
+    "max_depth": 3,
+    "learning_rate": 0.04,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "min_child_weight": 5,
+    "reg_alpha": 0.5,
+    "reg_lambda": 2.0,
+    "random_state": 42,
+    "num_features": 22,
+    "features": [
+      "lag_1",
+      "lag_7",
+      "lag_14",
+      "lag_28",
+      "rolling_mean_7",
+      "rolling_mean_14",
+      "rolling_mean_28",
+      "rolling_std_7",
+      "rolling_std_28",
+      "day_of_week",
+      "day_of_month",
+      "month",
+      "is_weekend",
+      "dow_sin",
+      "dow_cos",
+      "doy_sin",
+      "doy_cos",
+      "clean_lag7",
+      "is_holiday",
+      "is_holiday_adjacent",
+      "lag7_was_holiday",
+      "regime_2026"
+    ],
+    "complete_training_rows_used": 1394
+  },
+  "historical_cutoff": {
+    "last_training_date": "2026-11-30",
+    "complete_training_observations_used": 1394,
+    "december_2026_observations_accessed": false,
+    "december_2026_accuracy_reported": false,
+    "note": "Actual December 2026 observations are strictly excluded and forecast accuracy on Dec 1-7 is intentionally unreported."
+  },
+  "validation_methodology": {
+    "horizon_days": 7,
+    "weekday_alignment": "Tuesday through Monday (matches Dec 1-7, 2026 target window)",
+    "total_folds": 13,
+    "selection_folds": {
+      "fold_ids": [
+        "fold_01",
+        "fold_02",
+        "fold_03",
+        "fold_04",
+        "fold_05",
+        "fold_06",
+        "fold_07",
+        "fold_08",
+        "fold_09"
+      ],
+      "date_span": "2026-09-01 to 2026-11-02",
+      "num_folds": 9,
+      "scored_complete_days": 63,
+      "excluded_outage_days": 0
+    },
+    "reserved_evaluation_folds": {
+      "fold_ids": [
+        "fold_10",
+        "fold_11",
+        "fold_12",
+        "fold_13"
+      ],
+      "windows": [
+        "2026-11-03 to 2026-11-09",
+        "2026-11-10 to 2026-11-16",
+        "2026-11-17 to 2026-11-23",
+        "2026-11-24 to 2026-11-30"
+      ],
+      "num_folds": 4,
+      "scored_complete_days": 21,
+      "excluded_outage_days": 7
+    }
+  },
+  "actual_evaluation_metrics": {
+    "selection_split_folds_01_09": {
+      "selected_mae": 551.26,
+      "selected_rmse": 689.77,
+      "selected_wape_pct": 14.39,
+      "seasonal_naive_mae": 733.03,
+      "pct_mae_improvement_vs_naive": 24.8
+    },
+    "reserved_november_holdout_folds_10_13": {
+      "selected_mae": 392.87,
+      "selected_rmse": 497.59,
+      "selected_wape_pct": 16.3,
+      "seasonal_naive_mae": 671.9,
+      "pct_mae_improvement_vs_naive": 41.53
+    },
+    "all_13_folds_combined": {
+      "selected_mae": 511.66,
+      "selected_rmse": 647.1,
+      "selected_wape_pct": 14.72,
+      "seasonal_naive_mae": 717.75,
+      "pct_mae_improvement_vs_naive": 28.71
+    }
+  },
+  "prediction_intervals": {
+    "included": true,
+    "nominal_coverage": 0.8,
+    "method": "Empirical log-ratio residual quantiles log((y+1)/(y_hat+1)) from out-of-sample 7-day validation folds",
+    "independent_backtest_errors_n": 84,
+    "log_ratio_q10": -0.3032,
+    "log_ratio_q90": 0.202,
+    "approx_multiplicative_lower_factor": 0.7385,
+    "approx_multiplicative_upper_factor": 1.2238,
+    "limitations": "Estimated from n=84 non-overlapping out-of-sample daily errors across 13 Sep-Nov 2026 weekly folds (pooled across steps h=1..7). Intervals are approximate and assume early-December weather volatility matches Sep-Nov autumn error dispersion; multi-step recursive uncertainty at h=5..7 may slightly exceed pooled quantiles."
+  },
+  "forecast_period_summary": {
+    "forecast_start_date": "2026-12-01",
+    "forecast_end_date": "2026-12-07",
+    "num_forecast_days": 7,
+    "total_predicted_crossings_exact": 14550.9438,
+    "total_predicted_crossings_rounded_sum": 14550,
+    "mean_daily_predicted_exact": 2078.71,
+    "seasonal_naive_total_crossings": 10772,
+    "total_difference_vs_seasonal_naive_rounded": 3778,
+    "total_pct_difference_vs_seasonal_naive": 35.08,
+    "highest_predicted_traffic_day": {
+      "Date": "2026-12-02",
+      "Day_of_week": "Wednesday",
+      "predicted_exact": 2756.41,
+      "predicted_rounded": 2756
+    },
+    "lowest_predicted_traffic_day": {
+      "Date": "2026-12-06",
+      "Day_of_week": "Sunday",
+      "predicted_exact": 1135.46,
+      "predicted_rounded": 1135
+    }
+  },
+  "seven_day_forecasts": [
+    {
+      "Date": "2026-12-01",
+      "Day_of_week": "Tuesday",
+      "baseline_reference_date": "2026-11-24",
+      "seasonal_naive_exact": 2417.0,
+      "seasonal_naive_rounded": 2417,
+      "selected_prediction_exact": 2244.3038,
+      "selected_prediction_rounded": 2244,
+      "difference_exact": -172.6962,
+      "difference_rounded": -173,
+      "lower_bound_80_exact": 1657.0713,
+      "upper_bound_80_exact": 2746.9024,
+      "lower_bound_80_rounded": 1657,
+      "upper_bound_80_rounded": 2747
+    },
+    {
+      "Date": "2026-12-02",
+      "Day_of_week": "Wednesday",
+      "baseline_reference_date": "2026-11-25",
+      "seasonal_naive_exact": 1577.0,
+      "seasonal_naive_rounded": 1577,
+      "selected_prediction_exact": 2756.4114,
+      "selected_prediction_rounded": 2756,
+      "difference_exact": 1179.4114,
+      "difference_rounded": 1179,
+      "lower_bound_80_exact": 2035.2432,
+      "upper_bound_80_exact": 3373.6424,
+      "lower_bound_80_rounded": 2035,
+      "upper_bound_80_rounded": 3374
+    },
+    {
+      "Date": "2026-12-03",
+      "Day_of_week": "Thursday",
+      "baseline_reference_date": "2026-11-26",
+      "seasonal_naive_exact": 765.0,
+      "seasonal_naive_rounded": 765,
+      "selected_prediction_exact": 2755.9249,
+      "selected_prediction_rounded": 2756,
+      "difference_exact": 1990.9249,
+      "difference_rounded": 1991,
+      "lower_bound_80_exact": 2034.884,
+      "upper_bound_80_exact": 3373.047,
+      "lower_bound_80_rounded": 2035,
+      "upper_bound_80_rounded": 3373
+    },
+    {
+      "Date": "2026-12-04",
+      "Day_of_week": "Friday",
+      "baseline_reference_date": "2026-11-27",
+      "seasonal_naive_exact": 1047.0,
+      "seasonal_naive_rounded": 1047,
+      "selected_prediction_exact": 2048.9336,
+      "selected_prediction_rounded": 2049,
+      "difference_exact": 1001.9336,
+      "difference_rounded": 1002,
+      "lower_bound_80_exact": 1512.7978,
+      "upper_bound_80_exact": 2507.7996,
+      "lower_bound_80_rounded": 1513,
+      "upper_bound_80_rounded": 2508
+    },
+    {
+      "Date": "2026-12-05",
+      "Day_of_week": "Saturday",
+      "baseline_reference_date": "2026-11-28",
+      "seasonal_naive_exact": 1987.0,
+      "seasonal_naive_rounded": 1987,
+      "selected_prediction_exact": 1541.5303,
+      "selected_prediction_rounded": 1542,
+      "difference_exact": -445.4697,
+      "difference_rounded": -445,
+      "lower_bound_80_exact": 1138.0998,
+      "upper_bound_80_exact": 1886.8169,
+      "lower_bound_80_rounded": 1138,
+      "upper_bound_80_rounded": 1887
+    },
+    {
+      "Date": "2026-12-06",
+      "Day_of_week": "Sunday",
+      "baseline_reference_date": "2026-11-29",
+      "seasonal_naive_exact": 1202.0,
+      "seasonal_naive_rounded": 1202,
+      "selected_prediction_exact": 1135.4564,
+      "selected_prediction_rounded": 1135,
+      "difference_exact": -66.5436,
+      "difference_rounded": -67,
+      "lower_bound_80_exact": 838.2297,
+      "upper_bound_80_exact": 1389.8457,
+      "lower_bound_80_rounded": 838,
+      "upper_bound_80_rounded": 1390
+    },
+    {
+      "Date": "2026-12-07",
+      "Day_of_week": "Monday",
+      "baseline_reference_date": "2026-11-30",
+      "seasonal_naive_exact": 1777.0,
+      "seasonal_naive_rounded": 1777,
+      "selected_prediction_exact": 2068.3834,
+      "selected_prediction_rounded": 2068,
+      "difference_exact": 291.3834,
+      "difference_rounded": 291,
+      "lower_bound_80_exact": 1527.1607,
+      "upper_bound_80_exact": 2531.6031,
+      "lower_bound_80_rounded": 1527,
+      "upper_bound_80_rounded": 2532
+    }
+  ],
+  "thanksgiving_baseline_interpretation": {
+    "reference_holiday_date": "2026-11-26",
+    "thanksgiving_observed_count": 765.0,
+    "non_holiday_nov_2026_thursdays_mean": 3835.0,
+    "thanksgiving_pct_drop_vs_normal_nov_thursdays": -80.05,
+    "december_3_seasonal_naive_baseline": 765,
+    "december_3_selected_model_prediction": 2756,
+    "december_3_selected_vs_naive_pct_uplift": 260.25,
+    "explanation": "Seasonal Naive predicts December 1-7 directly from November 24-30. Because Thursday 2026-11-26 was Thanksgiving (765 crossings, -80.0% vs. non-holiday November 2026 Thursdays averaging 3,835.0), Seasonal Naive projects an artificially depressed 765 crossings onto normal workday Thursday December 3 (and similarly projects holiday-depressed Nov 25=1,577 and Black Friday Nov 27=1,047 onto Dec 2 and Dec 4). The selected model instead relies mainly on `clean_lag7`, which skips holiday reference days and uses the previous non-holiday same weekday (for Dec 3: Nov 19=3,766), plus `lag_1`, rolling means and calendar features; the explicit `lag7_was_holiday` flag receives ~0% of gain in the final fit. As a result `xgboost_recursive__full_history` rebounds to 2,756 on December 3 (+260.2% above Seasonal Naive)."
+  },
+  "structural_change_interpretation": "Task 1 identified an unconfirmed measurement/level shift starting around 2026-01-17 (+22.5% YoY Jan-Nov daily volume and a 2.99x 2026-vs-2025 rise in mean 01:00-04:00 overnight hourly counts). Rather than treating the measurement change as confirmed or applying an ad-hoc multiplier, chronological backtesting compared full_history, 365d, 180d, and 90d windows. Full-history XGBoost won both Selection and Reserved November splits because recent causal lags/rolling means and `regime_2026` anchor predictions to late-2026 traffic levels while 2023-2025 history provides essential autumn-to-December curvature and holiday recovery patterns.",
+  "forecast_limitations": [
+    "No weather covariates: heavy early-December Seattle rain, wind, or freezing events could push actual daily crossings toward or below the 80% lower bound.",
+    "November 12-18 sensor outage proximity: lag_14 for Dec 1-2 (Nov 17-18) falls inside the 7-day November outage, and the 14- and 28-day rolling-window features span it; these outage days are replaced by causal clean_lag7 fallback values rather than observed counts.",
+    "Recursive multi-step accumulation: errors in early steps (Dec 1-2) propagate partially into lag_1 and 7-day rolling features for Dec 3-7, slightly widening true uncertainty at longer horizons.",
+    "Unconfirmed 2026 counter regime: forecasts assume the counter configuration operating through November 30, 2026 remains unchanged during December 1-7, 2026."
+  ]
+}

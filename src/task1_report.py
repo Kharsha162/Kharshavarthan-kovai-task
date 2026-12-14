@@ -316,11 +316,9 @@ def generate_task1_report(
     # Objective & Dataset Scope
     story.append(
         Paragraph(
-            "<b>Objective &amp; Scope:</b> Quantify historical bicycle and scooter traffic patterns across Seattle's Fremont Bridge "
-            "(Seattle Open Data Combined Bicycle &amp; Scooter Counter, unmodified raw archive of "
-            f"{dq['raw_dataset_ingestion']['raw_rows']:,} hourly rows) over the required historical window "
-            f"<b>January 1, 2023 – November 30, 2026</b> ({cov['unique_hourly_timestamps_present']:,} hourly records; "
-            "0 post-cutoff records used), establishing rigorous data-quality foundations for December 1–7, 2026 forecasting.",
+            "<b>What I wanted to find out:</b> how Fremont Bridge bike traffic changes by season, weekday and hour, how reliable the counter is, "
+            f"and what that means for forecasting December 2026. From the raw file ({dq['raw_dataset_ingestion']['raw_rows']:,} hourly rows, unmodified) I kept "
+            f"<b>Jan 1, 2023 – Nov 30, 2026</b> ({cov['unique_hourly_timestamps_present']:,} hours), checked quality first, then explored the patterns.",
             styles["body"],
         )
     )
@@ -370,16 +368,16 @@ def generate_task1_report(
     story.append(kpi_table)
 
     # Section 1: Data Quality & Cleaning Impact
-    story.extend(_section_header("1. Data Coverage, Quality Audit & Cleaning Impact", styles))
+    story.extend(_section_header("1. Checking the Data and Handling Missing Values", styles))
 
     dq_rows = [
         [
-            Paragraph("Audit Dimension", styles["tbl_head"]),
-            Paragraph("Observed Finding", styles["tbl_head"]),
-            Paragraph("Treatment &amp; Justification", styles["tbl_head"]),
+            Paragraph("What I checked", styles["tbl_head"]),
+            Paragraph("What I found", styles["tbl_head"]),
+            Paragraph("What I did and why", styles["tbl_head"]),
         ],
         [
-            Paragraph("<b>Coverage &amp; Schema</b>", styles["tbl_cell"]),
+            Paragraph("<b>Coverage &amp; format</b>", styles["tbl_cell"]),
             Paragraph(
                 f"{cov['unique_hourly_timestamps_present']:,}/{cov['expected_hourly_timestamps']:,} hours; "
                 f"{dq['duplicates']['duplicate_extra_rows']} duplicates; {dq['invalid_counts']['total_invalid_observations']} negative/invalid; "
@@ -387,12 +385,12 @@ def generate_task1_report(
                 styles["tbl_cell"],
             ),
             Paragraph(
-                "Normalized to Date/Total/East/West; stripped commas from 4 Total strings (&gt;999); sorted chronologically ascending.",
+                "The file was clean. I renamed columns, removed commas from 4 Total values and sorted by time.",
                 styles["tbl_cell"],
             ),
         ],
         [
-            Paragraph("<b>Raw Missing &amp; DST</b>", styles["tbl_cell"]),
+            Paragraph("<b>Missing hours &amp; daylight saving</b>", styles["tbl_cell"]),
             Paragraph(
                 f"{imp['raw_missing_total_rows']} raw NaNs ({100*imp['raw_missing_total_rows']/cov['expected_hourly_timestamps']:.4f}%): "
                 f"{dst['dst_spring_nonexistent_rows']} spring-forward 02:00 AM + {imp['total_imputed_rows_eda']}h gap (2023-04-18 00:00–10:00). "
@@ -400,21 +398,21 @@ def generate_task1_report(
                 styles["tbl_cell"],
             ),
             Paragraph(
-                "Spring 02:00 retained as NaN (nonexistent local hour). Apr 18 gap imputed via ±28d same-weekday-hour median "
-                f"(+{dqi['total_trips_added_by_imputation']:,.0f} trips = {dqi['imputation_share_of_total_volume_pct']:.4f}% of volume). Fall-back kept in daily totals, excluded from hourly averages.",
+                "Spring 02:00 does not exist locally, so I left it empty. I filled the Apr 18 gap with the same weekday-hour median within ±28 days "
+                f"(+{dqi['total_trips_added_by_imputation']:,.0f} trips, {dqi['imputation_share_of_total_volume_pct']:.4f}%). The doubled fall-back hour counts in daily totals only.",
                 styles["tbl_cell"],
             ),
         ],
         [
-            Paragraph("<b>Outage &amp; Zeros</b>", styles["tbl_cell"]),
+            Paragraph("<b>Zeros &amp; sensor outage</b>", styles["tbl_cell"]),
             Paragraph(
                 f"{zeros['genuine_zero_total_rows']} genuine overnight zeros; {zeros['suspected_zero_outage_rows']}h contiguous all-zero outage + "
                 f"{zeros['outage_boundary_rows']} boundary hrs (2026-11-12 23:00 – 11-18 13:00).",
                 styles["tbl_cell"],
             ),
             Paragraph(
-                f"Genuine zeros preserved. {zeros['outage_combined_nan_rows']} outage+boundary hrs set to NaN (not fabricated). "
-                f"Strict daily coverage rule excludes {dcov['excluded_days_count']} incomplete days (Nov 12–18). Total-only preserves all {imp['total_only_nan_rows_preserved']} NaNs.",
+                f"Real overnight zeros stay. A week of zeros is a broken sensor, so I set those {zeros['outage_combined_nan_rows']} hours to missing rather than invent values, "
+                f"and left the {dcov['excluded_days_count']} incomplete days (Nov 12–18) out of daily statistics.",
                 styles["tbl_cell"],
             ),
         ],
@@ -438,25 +436,26 @@ def generate_task1_report(
     story.append(dq_tbl)
 
     # Section 2: Seasonal & Year-over-Year Insights
-    story.extend(_section_header("2. Seasonal Dynamics & Year-over-Year Trajectory (Jan–Nov Equivalent Window)", styles))
+    story.extend(_section_header("2. Seasonal Pattern and Year-over-Year Growth", styles))
 
     y23, y24, y25, y26 = yoy[0], yoy[1], yoy[2], yoy[3]
     story.append(
         Paragraph(
-            f"• <b>Strong Annual Seasonality:</b> Daily crossings peak in <b>{se['busiest_month']}</b> ({se['busiest_month_mean_daily']:,.1f}/day) "
-            f"and trough in <b>{se['quietest_month']}</b> ({se['quietest_month_mean_daily']:,.1f}/day), a <b>+{se['busiest_vs_quietest_month_pct_higher']:.1f}%</b> "
-            f"({se['busiest_vs_quietest_month_ratio']}x) swing. Summer averages {se['by_season']['Summer']['mean_daily']:,.0f}/day vs. Winter {se['by_season']['Winter']['mean_daily']:,.0f}/day.",
+            f"• <b>Season matters a lot:</b> the busiest month is <b>{se['busiest_month']}</b> ({se['busiest_month_mean_daily']:,.1f}/day) and the quietest is "
+            f"<b>{se['quietest_month']}</b> ({se['quietest_month_mean_daily']:,.1f}/day), about {se['busiest_vs_quietest_month_ratio']}x apart "
+            f"(+{se['busiest_vs_quietest_month_pct_higher']:.1f}%). Summer averages {se['by_season']['Summer']['mean_daily']:,.0f}/day and winter {se['by_season']['Winter']['mean_daily']:,.0f}/day, "
+            "so December should be one of the quietest periods.",
             styles["bullet"],
         )
     )
     story.append(
         Paragraph(
-            f"• <b>Multi-Year Growth &amp; 2026 Measurement Caveat:</b> On a fair Jan–Nov basis, mean daily traffic grew from "
+            f"• <b>Growth, with a question mark over 2026:</b> comparing Jan–Nov of each year, mean daily traffic went from "
             f"<b>{y23['mean_daily']:,.0f}</b> (2023) → <b>{y24['mean_daily']:,.0f}</b> ({y24['yoy_pct_change']:+.1f}%) → "
             f"<b>{y25['mean_daily']:,.0f}</b> ({y25['yoy_pct_change']:+.1f}%) → <b>{y26['mean_daily']:,.0f}</b> ({y26['yoy_pct_change']:+.1f}% YoY, "
-            f"{y26['cumulative_pct_change_vs_2023']:+.1f}% vs. 2023). However, 2026 growth coincides with a <b>3.0x overnight (01:00–04:00) surge</b> "
-            f"({overnight['by_year']['2025']['mean_hourly_total']}/hr in 2025 → {overnight['by_year']['2026']['mean_hourly_total']}/hr in 2026) and a "
-            "January 2026 directional shift — consistent with an <i>unconfirmed</i> counter measurement/sensitivity change hypothesis.",
+            f"{y26['cumulative_pct_change_vs_2023']:+.1f}% vs. 2023). I am cautious about 2026: overnight (01:00–04:00) counts also rose about <b>3x</b> "
+            f"({overnight['by_year']['2025']['mean_hourly_total']} → {overnight['by_year']['2026']['mean_hourly_total']}/hr) and the East/West split shifted in January. "
+            "A counter measurement change could explain this, but I could not confirm it.",
             styles["bullet"],
         )
     )
@@ -467,7 +466,7 @@ def generate_task1_report(
     story.append(fig1)
     story.append(
         Paragraph(
-            "Figure 1: Monthly mean daily crossings (Jan 2023 – Nov 2026, left) and calendar-month seasonality highlighting July peak vs. December trough (right).",
+            "Figure 1: Mean daily crossings by month (left) and by calendar month across all years (right). July is the peak and December the low point.",
             styles["caption"],
         )
     )
@@ -476,7 +475,7 @@ def generate_task1_report(
     story.append(fig2)
     story.append(
         Paragraph(
-            "Figure 2: Equivalent Jan–Nov mean daily traffic by year (left) and monthly YoY curves (right); 2026 elevation is flagged as possibly affected by a measurement change.",
+            "Figure 2: Jan–Nov mean daily traffic by year (left) and monthly curves per year (right). The 2026 level may be partly a measurement effect.",
             styles["caption"],
         )
     )
@@ -487,24 +486,24 @@ def generate_task1_report(
     story.append(PageBreak())
 
     # Section 3: Weekday vs. Weekend & Hourly Commute Patterns
-    story.extend(_section_header("3. Weekday vs. Weekend & Hourly Traffic Patterns", styles))
+    story.extend(_section_header("3. Weekday, Weekend and Hourly Patterns", styles))
     story.append(
         Paragraph(
-            f"• <b>Weekday Commuter Premium:</b> Weekdays average <b>{wk['weekday_mean_daily']:,.1f}</b> crossings/day (median {wk['weekday_median_daily']:,.0f}) "
-            f"vs. weekends at <b>{wk['weekend_mean_daily']:,.1f}</b>/day — <b>+{wk['weekday_vs_weekend_mean_pct_higher']:.1f}%</b> higher. "
-            f"Midweek peaks on <b>{wk['busiest_day_of_week']}</b> ({wk['busiest_day_mean']:,.0f}/day) vs. <b>{wk['quietest_day_of_week']}</b> ({wk['quietest_day_mean']:,.0f}/day). "
-            f"Because daily autocorrelation inflates naive daily tests, pairing weekday vs. weekend means across {wk['statistical_tests']['paired_weekly_wilcoxon']['n_paired_weeks']} ISO weeks "
-            f"(Wilcoxon <i>p</i> = {wk['statistical_tests']['paired_weekly_wilcoxon']['p_value']:.1e}; weekdays higher in {wk['statistical_tests']['paired_weekly_wilcoxon']['pct_weeks_weekday_exceeds_weekend']:.1f}% of weeks) confirms robustness.",
+            f"• <b>Mainly a commuter bridge:</b> weekdays average <b>{wk['weekday_mean_daily']:,.1f}</b> crossings/day vs. "
+            f"<b>{wk['weekend_mean_daily']:,.1f}</b> on weekends (<b>+{wk['weekday_vs_weekend_mean_pct_higher']:.1f}%</b>). "
+            f"<b>{wk['busiest_day_of_week']}</b> is the busiest day ({wk['busiest_day_mean']:,.0f}/day) and <b>{wk['quietest_day_of_week']}</b> the quietest ({wk['quietest_day_mean']:,.0f}/day). "
+            f"Because nearby days are correlated, I paired weekday and weekend means within each of {wk['statistical_tests']['paired_weekly_wilcoxon']['n_paired_weeks']} weeks "
+            f"(Wilcoxon <i>p</i> = {wk['statistical_tests']['paired_weekly_wilcoxon']['p_value']:.1e}); weekdays were higher in {wk['statistical_tests']['paired_weekly_wilcoxon']['pct_weeks_weekday_exceeds_weekend']:.1f}% of weeks.",
             styles["bullet"],
         )
     )
     story.append(
         Paragraph(
-            f"• <b>Distinct Diurnal Profiles:</b> Excluding {hr['excluded_dst_fall_back_rows']} DST fall-back 01:00 rows, weekdays display sharp bimodal peaks at "
+            f"• <b>Different daily shapes:</b> weekdays have two rush-hour peaks, at "
             f"<b>{hr['weekday_am_peak_hour']:02d}:00</b> ({hr['weekday_am_peak_mean']:.1f}/hr) and <b>{hr['weekday_pm_peak_hour']:02d}:00</b> ({hr['weekday_pm_peak_mean']:.1f}/hr), "
-            f"whereas weekends peak unimodally at <b>{hr['weekend_peak_hour']:02d}:00</b> ({hr['weekend_peak_mean']:.1f}/hr). "
-            f"Busiest 7×24 slot: <b>{hm['busiest_weekday_hour']['day']} {hm['busiest_weekday_hour']['hour']:02d}:00</b> ({hm['busiest_weekday_hour']['mean_crossings']:.1f}/hr); "
-            f"quietest: <b>{hm['quietest_weekday_hour']['day']} {hm['quietest_weekday_hour']['hour']:02d}:00</b> ({hm['quietest_weekday_hour']['mean_crossings']:.2f}/hr).",
+            f"while weekends have one leisure-style peak at <b>{hr['weekend_peak_hour']:02d}:00</b> ({hr['weekend_peak_mean']:.1f}/hr). "
+            f"Busiest hour of the week: <b>{hm['busiest_weekday_hour']['day']} {hm['busiest_weekday_hour']['hour']:02d}:00</b> ({hm['busiest_weekday_hour']['mean_crossings']:.1f}/hr); quietest: "
+            f"<b>{hm['quietest_weekday_hour']['day']} {hm['quietest_weekday_hour']['hour']:02d}:00</b> ({hm['quietest_weekday_hour']['mean_crossings']:.2f}/hr).",
             styles["bullet"],
         )
     )
@@ -513,37 +512,37 @@ def generate_task1_report(
     story.append(fig3)
     story.append(
         Paragraph(
-            "Figure 3: 7-day × 24-hour mean crossing heatmap (excluding DST fall-back 01:00 AM), showing concentrated Tue–Thu commute corridors vs. midday weekend usage.",
+            "Figure 3: Mean crossings by weekday and hour. Commute peaks are strongest Tuesday to Thursday; weekend traffic is spread around midday.",
             styles["caption"],
         )
     )
 
     # Section 4: Directional Regimes, Anomalies & Holidays
-    story.extend(_section_header("4. Directional Regimes, Anomalies & Holiday Effects", styles))
+    story.extend(_section_header("4. Possible Measurement Changes, Unusual Days and Holidays", styles))
 
     r1, r2, r3 = reg["regimes"]["regime_1"], reg["regimes"]["regime_2"], reg["regimes"]["regime_3"]
     b1, b2 = reg["breaks"][0], reg["breaks"][1]
     story.append(
         Paragraph(
-            f"• <b>Three Persistent Directional Regimes (28-Day Persistence, Δ &gt; 0.10):</b> Daily East/Total shares step sharply on "
+            f"• <b>The East/West split jumps twice:</b> looking for East-share shifts above 0.10 lasting 28+ days, I found breaks on "
             f"<b>{b1['break_date']}</b> ({b1['east_share_jump_28d']:+.3f}; seasonally adjusted YoY Total ratio-of-ratios = {b1['ratio_of_yoy_ratios_mean']:.2f}, "
             f"{b1['seasonally_adjusted_step_pct_mean']:+.1f}%) and <b>{b2['break_date']}</b> ({b2['east_share_jump_28d']:+.3f}; YoY ratio-of-ratios = "
             f"{b2['ratio_of_yoy_ratios_mean']:.2f}, {b2['seasonally_adjusted_step_pct_mean']:+.1f}%). "
-            f"Within-regime East/West splits: <b>Regime 1</b> ({r1['start_date']}–{r1['end_date']}): {r1['east_share_pct']}%/{r1['west_share_pct']}%; "
-            f"<b>Regime 2</b> ({r2['start_date']}–{r2['end_date']}): {r2['east_share_pct']}%/{r2['west_share_pct']}%; "
-            f"<b>Regime 3</b> ({r3['start_date']}–{r3['end_date']}): {r3['east_share_pct']}%/{r3['west_share_pct']}%. "
-            "Breaks likely reflect counter reconfiguration or relabelling (hypothesis, not confirmed); East/West must not be pooled across breaks.",
+            f"East/West shares in each period: <b>Period 1</b> ({r1['start_date']}–{r1['end_date']}): {r1['east_share_pct']}%/{r1['west_share_pct']}%; "
+            f"<b>Period 2</b> ({r2['start_date']}–{r2['end_date']}): {r2['east_share_pct']}%/{r2['west_share_pct']}%; "
+            f"<b>Period 3</b> ({r3['start_date']}–{r3['end_date']}): {r3['east_share_pct']}%/{r3['west_share_pct']}%. "
+            "Riders rarely change direction overnight, so I suspect a counter reconfiguration (not confirmed); East/West should not be compared across these dates.",
             styles["bullet"],
         )
     )
     story.append(
         Paragraph(
-            f"• <b>Robust Anomalies &amp; Thanksgiving Drop:</b> Retrospective centered 28-day rolling MAD (|z| ≥ 3.5 within weekday/weekend; EDA-only) "
-            f"flags <b>{an['total_anomalous_days']} anomalous days</b> ({an['high_anomaly_days']} high, {an['low_anomaly_days']} low; only {an['anomalies_in_2026']} in 2026). "
-            f"<b>Thanksgiving Day</b> consistently drops <b>{tg['mean_pct_change_vs_other_nov_thursdays']:.1f}%</b> below other November Thursdays "
+            f"• <b>Unusual days and Thanksgiving:</b> comparing each day with a 28-day rolling median (|z| ≥ 3.5) "
+            f"flags <b>{an['total_anomalous_days']} unusual days</b> ({an['high_anomaly_days']} high, {an['low_anomaly_days']} low; {an['anomalies_in_2026']} in 2026). "
+            f"The clearest repeat is <b>Thanksgiving</b>, on average <b>{tg['mean_pct_change_vs_other_nov_thursdays']:.1f}%</b> below other November Thursdays "
             f"(2023: {tg['by_year'][0]['pct_change_vs_other_nov_thursdays_mean']:.0f}%, 2024: {tg['by_year'][1]['pct_change_vs_other_nov_thursdays_mean']:.0f}%, "
             f"2025: {tg['by_year'][2]['pct_change_vs_other_nov_thursdays_mean']:.0f}%, 2026: {tg['by_year'][3]['pct_change_vs_other_nov_thursdays_mean']:.0f}%). "
-            "Counter data alone cannot separate holiday commute suspension from weather.",
+            "Without weather data I cannot separate holiday and rain effects.",
             styles["bullet"],
         )
     )
@@ -552,13 +551,13 @@ def generate_task1_report(
     story.append(fig4)
     story.append(
         Paragraph(
-            "Figure 4: Retrospective centered 28-day rolling MAD anomalies (left; EDA-only, not for forecasting) and consistent Thanksgiving drops vs. other November Thursdays (right).",
+            "Figure 4: Unusual days from a centred 28-day rolling median (left; exploration only) and Thanksgiving vs. other November Thursdays (right).",
             styles["caption"],
         )
     )
 
     # Section 5: Actionable Recommendations, Forecasting Implications & Limitations (3-column cards)
-    story.extend(_section_header("5. Recommendations, Forecasting Implications & Limitations", styles))
+    story.extend(_section_header("5. What This Means for Forecasting, and Limitations", styles))
 
     rw = ts["weekly_lags_raw_acf"]
     dw = ts["weekly_lags_detrended_acf"]
@@ -567,30 +566,30 @@ def generate_task1_report(
         [
             [
                 [
-                    Paragraph("Infrastructure &amp; Operations", styles["box_title"]),
+                    Paragraph("Practical Takeaways", styles["box_title"]),
                     Paragraph(
-                        "• Schedule bridge/sidewalk maintenance during 01:00–05:00 or winter weekends; avoid Tue–Thu 07:00–09:00 and 16:00–18:00 peaks (&gt;490/hr avg).<br/>"
-                        "• Audit counter hardware/calibration logs around 2025-07-01, 2026-01-17, and the Nov 12–18, 2026 outage.<br/>"
-                        "• Plan summer midweek PM capacity for surges up to 951/hr.",
+                        "• Maintenance fits best at 01:00–05:00 or winter weekends, away from Tue–Thu 07:00–09:00 and 16:00–18:00 peaks (&gt;490/hr).<br/>"
+                        "• Counter logs should be checked for 2025-07-01, 2026-01-17 and the Nov 12–18 outage.<br/>"
+                        "• Summer weekday evenings reach 951/hr.",
                         styles["box_body"],
                     ),
                 ],
                 [
-                    Paragraph("Forecasting Implications (Task 2)", styles["box_title"]),
+                    Paragraph("How This Shaped My Forecasting", styles["box_title"]),
                     Paragraph(
-                        f"• Raw ACF (L7={rw['lag_7']:.2f}, L14={rw['lag_14']:.2f}, L21={rw['lag_21']:.2f}, L28={rw['lag_28']:.2f}) &amp; "
-                        f"detrended ACF (L7={dw['lag_7']:.2f}, L14={dw['lag_14']:.2f}, L21={dw['lag_21']:.2f}, L28={dw['lag_28']:.2f}) justify 7-day seasonal naive &amp; multi-week lag features.<br/>"
-                        "• <b>Holiday trap:</b> Thanksgiving (Nov 26, -80%) is lag-7 for Dec 3.<br/>"
-                        "• Use Total-only CSV; fold-local past-only outage fill; add hour×weekend for hourly stretch.",
+                        f"• Strong weekly autocorrelation (raw L7={rw['lag_7']:.2f}, L14={rw['lag_14']:.2f}, L21={rw['lag_21']:.2f}, L28={rw['lag_28']:.2f}; "
+                        f"detrended L7={dw['lag_7']:.2f}, L14={dw['lag_14']:.2f}, L21={dw['lag_21']:.2f}, L28={dw['lag_28']:.2f}) is why I used weekly lags and a same-weekday baseline.<br/>"
+                        "• <b>Holiday trap:</b> Thanksgiving (Nov 26, -80%) is exactly 7 days before Dec 3.<br/>"
+                        "• I forecast from Total only and fill the outage with past data inside each fold.",
                         styles["box_body"],
                     ),
                 ],
                 [
-                    Paragraph("Key Limitations", styles["box_title"]),
+                    Paragraph("Limitations", styles["box_title"]),
                     Paragraph(
-                        "• Counter lacks weather, bicycle-vs-scooter split, and SDOT maintenance metadata; 2026 measurement-change hypothesis remains unconfirmed.<br/>"
-                        "• Nov 12–18, 2026 outage reduces Nov 2026 to 23 valid days and must be excluded from backtest metrics.<br/>"
-                        "• Centered rolling MAD is retrospective EDA-only (leakage if used in forecasting).",
+                        "• No weather, bike/scooter split or maintenance logs, so the 2026 measurement change stays a hypothesis.<br/>"
+                        "• The Nov 12–18 outage leaves 23 valid November days; outage days cannot score forecasts.<br/>"
+                        "• The centred anomaly method looks ahead, so I used it for exploration only.",
                         styles["box_body"],
                     ),
                 ],

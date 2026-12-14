@@ -1,0 +1,465 @@
+{
+  "date_coverage": {
+    "requested_start": "2023-01-01 00:00:00",
+    "requested_end": "2026-11-30 23:59:59",
+    "actual_historical_start": "2023-01-01 00:00:00",
+    "actual_historical_end": "2026-11-30 23:00:00",
+    "expected_hourly_timestamps": 34320,
+    "unique_hourly_timestamps_present": 34320,
+    "missing_hourly_timestamps_count": 0,
+    "complete_requested_period_available": true,
+    "daily_coverage_rule": {
+      "total_calendar_days": 1430,
+      "valid_days_count": 1423,
+      "excluded_days_count": 7,
+      "excluded_dates": [
+        "2026-11-12",
+        "2026-11-13",
+        "2026-11-14",
+        "2026-11-15",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18"
+      ]
+    }
+  },
+  "timestamp_and_dst_handling": {
+    "raw_format": "%m/%d/%Y %I:%M:%S %p",
+    "timezone_representation": "Timezone-naive local wall-clock timestamps (America/Los_Angeles); contains spring-forward 02:00 AM NaN placeholders and single combined fall-back 01:00 AM rows.",
+    "dst_spring_nonexistent_rows": 4,
+    "dst_fall_ambiguous_rows": 4,
+    "fall_back_evidence": [
+      {
+        "Date": "2023-11-05 01:00:00",
+        "total_at_fall_back_01": 14.0,
+        "neighbor_sunday_01_count": 6,
+        "neighbor_sunday_01_median": 8.5,
+        "ratio_to_neighbor_median": 1.65
+      },
+      {
+        "Date": "2024-11-03 01:00:00",
+        "total_at_fall_back_01": 17.0,
+        "neighbor_sunday_01_count": 6,
+        "neighbor_sunday_01_median": 10.0,
+        "ratio_to_neighbor_median": 1.7
+      },
+      {
+        "Date": "2025-11-02 01:00:00",
+        "total_at_fall_back_01": 43.0,
+        "neighbor_sunday_01_count": 6,
+        "neighbor_sunday_01_median": 11.5,
+        "ratio_to_neighbor_median": 3.74
+      },
+      {
+        "Date": "2026-11-01 01:00:00",
+        "total_at_fall_back_01": 120.0,
+        "neighbor_sunday_01_count": 5,
+        "neighbor_sunday_01_median": 31.0,
+        "ratio_to_neighbor_median": 3.87
+      }
+    ],
+    "dst_policy": "Spring-forward 02:00 AM placeholders (4 rows) are retained as NaN and flagged (never fabricated or blindly set to 0). Fall-back 01:00 AM combined rows (4 rows) are kept for daily totals and excluded from hourly-profile averages."
+  },
+  "duplicates": {
+    "duplicate_extra_rows": 0,
+    "duplicate_unique_timestamps": 0,
+    "dst_related_duplicate_timestamps": 0,
+    "non_dst_duplicate_timestamps": 0,
+    "action_taken": "none_required"
+  },
+  "invalid_counts": {
+    "Total": {
+      "negative_count": 0,
+      "non_finite_count": 0,
+      "fractional_count": 0,
+      "total_invalid": 0
+    },
+    "East": {
+      "negative_count": 0,
+      "non_finite_count": 0,
+      "fractional_count": 0,
+      "total_invalid": 0
+    },
+    "West": {
+      "negative_count": 0,
+      "non_finite_count": 0,
+      "fractional_count": 0,
+      "total_invalid": 0
+    },
+    "total_invalid_observations": 0
+  },
+  "zeros_and_outage_analysis": {
+    "total_zero_rows_raw": 485,
+    "genuine_zero_total_rows": 352,
+    "suspected_zero_outage_rows": 133,
+    "outage_boundary_rows": 2,
+    "outage_combined_nan_rows": 135,
+    "suspected_zero_outage_core_range": [
+      "2026-11-13 00:00:00",
+      "2026-11-18 12:00:00"
+    ],
+    "outage_combined_range": [
+      "2026-11-12 23:00:00",
+      "2026-11-18 13:00:00"
+    ],
+    "outage_boundary_details": [
+      {
+        "Date": "2026-11-12 23:00:00",
+        "original_Total": 2.0,
+        "original_East": 2.0,
+        "original_West": 0.0
+      },
+      {
+        "Date": "2026-11-18 13:00:00",
+        "original_Total": 28.0,
+        "original_East": 16.0,
+        "original_West": 12.0
+      }
+    ],
+    "zero_policy": "Preserved 352 genuine overnight zero-total hours untouched. Converted 133 contiguous all-zero outage hours plus 2 boundary hour(s) (2026-11-12 23:00:00 to 2026-11-18 13:00:00, 135h total) to NaN before creating fremont_bridge_total_only.csv and left them un-imputed for EDA."
+  },
+  "directional_regimes": {
+    "persistence_days": 28,
+    "selected_threshold_abs_28d_median_jump": 0.1,
+    "sensitivity_check_threshold_015": {
+      "threshold": 0.15,
+      "detected_break_dates": [
+        "2025-07-01"
+      ],
+      "num_regimes": 2
+    },
+    "baseline_non_break_max_abs_28d_jump": 0.0704,
+    "parameter_justification": "Requiring 28-day persistence eliminates brief fluctuations (non-break noise ceiling = 0.070 vs. prior 7-day false positives in late 2023). Evaluating threshold=0.15 detects 1 break(s) (['2025-07-01']), whereas threshold=0.10 (>1.4x noise floor) captures all 2 persistent directional regime shifts (['2025-07-01', '2026-01-17']).",
+    "detected_break_dates": [
+      "2025-07-01",
+      "2026-01-17"
+    ],
+    "num_regimes": 3,
+    "breaks": [
+      {
+        "break_date": "2025-07-01",
+        "east_share_28d_median_before": 0.3527,
+        "east_share_28d_median_after": 0.7059,
+        "east_share_jump_28d": 0.3531,
+        "exceeds_015_threshold": true,
+        "cur_4w_before_n": 19,
+        "cur_4w_before_mean": 4719.7,
+        "cur_4w_before_median": 4754.0,
+        "cur_4w_after_n": 19,
+        "cur_4w_after_mean": 4360.5,
+        "cur_4w_after_median": 4509.0,
+        "yoy_comparison_available": true,
+        "prev_yr_4w_before_n": 19,
+        "prev_yr_4w_before_mean": 3656.4,
+        "prev_yr_4w_after_n": 19,
+        "prev_yr_4w_after_mean": 3983.4,
+        "yoy_ratio_before_mean": 1.2908,
+        "yoy_ratio_after_mean": 1.0947,
+        "ratio_of_yoy_ratios_mean": 0.8481,
+        "seasonally_adjusted_step_pct_mean": -15.19,
+        "ratio_of_yoy_ratios_median": 0.862,
+        "seasonally_adjusted_step_pct_median": -13.8,
+        "total_steps_materially_yoy": true
+      },
+      {
+        "break_date": "2026-01-17",
+        "east_share_28d_median_before": 0.6874,
+        "east_share_28d_median_after": 0.5605,
+        "east_share_jump_28d": -0.1269,
+        "exceeds_015_threshold": false,
+        "cur_4w_before_n": 17,
+        "cur_4w_before_mean": 1974.3,
+        "cur_4w_before_median": 1826.0,
+        "cur_4w_after_n": 19,
+        "cur_4w_after_mean": 3044.5,
+        "cur_4w_after_median": 2994.0,
+        "yoy_comparison_available": true,
+        "prev_yr_4w_before_n": 17,
+        "prev_yr_4w_before_mean": 1910.7,
+        "prev_yr_4w_after_n": 19,
+        "prev_yr_4w_after_mean": 1873.4,
+        "yoy_ratio_before_mean": 1.0333,
+        "yoy_ratio_after_mean": 1.6251,
+        "ratio_of_yoy_ratios_mean": 1.5728,
+        "seasonally_adjusted_step_pct_mean": 57.28,
+        "ratio_of_yoy_ratios_median": 1.7615,
+        "seasonally_adjusted_step_pct_median": 76.15,
+        "total_steps_materially_yoy": true
+      }
+    ],
+    "regimes": {
+      "regime_1": {
+        "start_date": "2023-01-01",
+        "end_date": "2025-06-30",
+        "valid_days": 912,
+        "east_share_pct": 36.59,
+        "west_share_pct": 63.41,
+        "mean_daily_total": 2568.4
+      },
+      "regime_2": {
+        "start_date": "2025-07-01",
+        "end_date": "2026-01-16",
+        "valid_days": 200,
+        "east_share_pct": 71.01,
+        "west_share_pct": 28.99,
+        "mean_daily_total": 2773.7
+      },
+      "regime_3": {
+        "start_date": "2026-01-17",
+        "end_date": "2026-11-30",
+        "valid_days": 311,
+        "east_share_pct": 56.82,
+        "west_share_pct": 43.18,
+        "mean_daily_total": 3688.7
+      }
+    },
+    "interpretation": "Detected 2 persistent (28-day) directional regime break(s); likely reflects a counter reconfiguration or directional relabelling (hypothesis, not confirmed)."
+  },
+  "total_equals_east_plus_west": {
+    "before_valid_rows": 34170,
+    "before_mismatches": 0,
+    "after_valid_rows": 34181,
+    "after_mismatches": 0
+  },
+  "imputation_summary": {
+    "raw_missing_total_rows": 15,
+    "outage_and_boundary_nan_rows": 135,
+    "total_imputed_rows_eda": 11,
+    "remaining_nan_rows_eda": 139,
+    "total_only_nan_rows_preserved": 150,
+    "method_counts": {
+      "none": 34170,
+      "not_imputed_large_gap": 135,
+      "same_weekday_hour_median": 11,
+      "not_imputed_dst_nonexistent": 4
+    },
+    "gap_blocks": {
+      "reconstructed": [],
+      "short_interpolated": [],
+      "medium_median": [
+        {
+          "start": "2023-04-18 00:00:00",
+          "end": "2023-04-18 10:00:00",
+          "hours": 11
+        }
+      ],
+      "large_not_imputed": [
+        {
+          "start": "2026-11-12 23:00:00",
+          "end": "2026-11-18 13:00:00",
+          "hours": 135
+        }
+      ]
+    },
+    "methodology_justification": "1) Reconstructed Total from East+West when directional counts valid (0 rows). 2) Spring-forward DST 02:00 AM placeholders (4 rows) left as NaN. 3) Short non-DST gaps (<=3h) linearly time-interpolated (0 rows). 4) Medium non-DST gaps (4-24h) imputed via local +/-28d same-weekday, same-hour medians (11 rows: 2023-04-18 00:00:00 to 2023-04-18 10:00:00 (11h)). 5) Large gaps (>24h) left as NaN without fabrication (135 rows: 2026-11-12 23:00:00 to 2026-11-18 13:00:00 (135h)). 6) fremont_bridge_total_only.csv preserves all 150 NaN rows (raw missing + outage/boundary) with zero East/West usage for fold-local forecasting imputation."
+  },
+  "extreme_values": {
+    "excluded_outage_rows_from_stats": 135,
+    "q1": 19.0,
+    "q3": 173.0,
+    "iqr": 154.0,
+    "iqr_3x_threshold": 635.0,
+    "count_above_iqr_3x": 240,
+    "p999_threshold": 783.83,
+    "count_at_or_above_p999": 35,
+    "deleted_extreme_values": 0,
+    "retention_justification": "Evaluated on 34,170 non-outage hours (excluded 135 outage/boundary rows): 35 hours >= p99.9 (783.8, max=951) and 240 hours > Q3+3*IQR (635.0). All top peaks occur during plausible commute/daytime hours with exact East+West=Total sums; 0 observations were deleted.",
+    "top_10_hourly_peaks": [
+      {
+        "Date": "2026-05-28 17:00:00",
+        "Total": 951.0,
+        "East": 722.0,
+        "West": 229.0,
+        "day_of_week": "Thursday",
+        "hour": 17
+      },
+      {
+        "Date": "2026-07-14 17:00:00",
+        "Total": 911.0,
+        "East": 699.0,
+        "West": 212.0,
+        "day_of_week": "Tuesday",
+        "hour": 17
+      },
+      {
+        "Date": "2026-06-02 17:00:00",
+        "Total": 910.0,
+        "East": 680.0,
+        "West": 230.0,
+        "day_of_week": "Tuesday",
+        "hour": 17
+      },
+      {
+        "Date": "2026-08-18 17:00:00",
+        "Total": 877.0,
+        "East": 652.0,
+        "West": 225.0,
+        "day_of_week": "Tuesday",
+        "hour": 17
+      },
+      {
+        "Date": "2025-05-06 17:00:00",
+        "Total": 856.0,
+        "East": 226.0,
+        "West": 630.0,
+        "day_of_week": "Tuesday",
+        "hour": 17
+      },
+      {
+        "Date": "2026-08-11 17:00:00",
+        "Total": 855.0,
+        "East": 650.0,
+        "West": 205.0,
+        "day_of_week": "Tuesday",
+        "hour": 17
+      },
+      {
+        "Date": "2026-07-21 17:00:00",
+        "Total": 852.0,
+        "East": 615.0,
+        "West": 237.0,
+        "day_of_week": "Tuesday",
+        "hour": 17
+      },
+      {
+        "Date": "2026-05-12 17:00:00",
+        "Total": 851.0,
+        "East": 664.0,
+        "West": 187.0,
+        "day_of_week": "Tuesday",
+        "hour": 17
+      },
+      {
+        "Date": "2025-06-17 17:00:00",
+        "Total": 845.0,
+        "East": 220.0,
+        "West": 625.0,
+        "day_of_week": "Tuesday",
+        "hour": 17
+      },
+      {
+        "Date": "2025-06-03 17:00:00",
+        "Total": 825.0,
+        "East": 220.0,
+        "West": 605.0,
+        "day_of_week": "Tuesday",
+        "hour": 17
+      }
+    ]
+  },
+  "before_cleaning_stats_excluding_outage": {
+    "row_count_total": 34320,
+    "row_count_evaluated_excluding_outage": 34185,
+    "excluded_outage_rows": 135,
+    "Total": {
+      "non_null_count": 34170,
+      "missing_count_excluding_outage": 15,
+      "missing_count_all_rows": 150,
+      "missing_pct_all_rows": 0.4371,
+      "sum": 4048761.0,
+      "mean": 118.49,
+      "median": 74.0,
+      "std": 130.97,
+      "min": 0.0,
+      "max": 951.0
+    },
+    "East": {
+      "non_null_count": 34170,
+      "missing_count_excluding_outage": 15,
+      "missing_count_all_rows": 150,
+      "missing_pct_all_rows": 0.4371,
+      "sum": 1905920.0,
+      "mean": 55.78,
+      "median": 35.0,
+      "std": 68.28,
+      "min": 0.0,
+      "max": 722.0
+    },
+    "West": {
+      "non_null_count": 34170,
+      "missing_count_excluding_outage": 15,
+      "missing_count_all_rows": 150,
+      "missing_pct_all_rows": 0.4371,
+      "sum": 2142841.0,
+      "mean": 62.71,
+      "median": 34.0,
+      "std": 78.85,
+      "min": 0.0,
+      "max": 630.0
+    }
+  },
+  "after_cleaning_stats_excluding_outage": {
+    "row_count_total": 34320,
+    "row_count_evaluated_excluding_outage": 34185,
+    "excluded_outage_rows": 135,
+    "Total": {
+      "non_null_count": 34181,
+      "missing_count_excluding_outage": 4,
+      "missing_count_all_rows": 139,
+      "missing_pct_all_rows": 0.405,
+      "sum": 4049847.0,
+      "mean": 118.48,
+      "median": 74.0,
+      "std": 130.97,
+      "min": 0.0,
+      "max": 951.0
+    },
+    "East": {
+      "non_null_count": 34181,
+      "missing_count_excluding_outage": 4,
+      "missing_count_all_rows": 139,
+      "missing_pct_all_rows": 0.405,
+      "sum": 1906363.0,
+      "mean": 55.77,
+      "median": 35.0,
+      "std": 68.28,
+      "min": 0.0,
+      "max": 722.0
+    },
+    "West": {
+      "non_null_count": 34181,
+      "missing_count_excluding_outage": 4,
+      "missing_count_all_rows": 139,
+      "missing_pct_all_rows": 0.405,
+      "sum": 2143484.0,
+      "mean": 62.71,
+      "median": 34.0,
+      "std": 78.85,
+      "min": 0.0,
+      "max": 630.0
+    }
+  },
+  "raw_dataset_ingestion": {
+    "raw_rows": 124139,
+    "raw_columns": [
+      "Date",
+      "Fremont Bridge Sidewalks, south of N 34th St Total",
+      "Fremont Bridge Sidewalks, south of N 34th St Cyclist West Sidewalk",
+      "Fremont Bridge Sidewalks, south of N 34th St Cyclist East Sidewalk"
+    ],
+    "raw_dtypes": {
+      "Date": "object",
+      "Fremont Bridge Sidewalks, south of N 34th St Total": "object",
+      "Fremont Bridge Sidewalks, south of N 34th St Cyclist West Sidewalk": "float64",
+      "Fremont Bridge Sidewalks, south of N 34th St Cyclist East Sidewalk": "float64"
+    },
+    "raw_unparseable_dates": 0,
+    "comma_formatted_values": {
+      "Total": 4,
+      "East": 0,
+      "West": 0
+    },
+    "unparseable_numeric_values": {
+      "Total": 0,
+      "East": 0,
+      "West": 0
+    },
+    "full_earliest_timestamp": "2012-10-02 13:00:00",
+    "full_latest_timestamp": "2026-11-30 23:00:00"
+  },
+  "historical_filtering": {
+    "rows_before_historical_window": 89819,
+    "rows_within_historical_window": 34320,
+    "rows_after_historical_window_excluded": 0
+  }
+}

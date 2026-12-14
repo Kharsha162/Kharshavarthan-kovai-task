@@ -1,0 +1,5 @@
+year,valid_days_jan_nov,total_crossings_jan_nov,mean_daily_jan_nov,median_daily_jan_nov,yoy_mean_daily_pct_change,pct_change_vs_2023,valid_days_all_available,total_crossings_all_available,mean_daily_all_available,measurement_caveat
+2023,334,864709.0,2588.9491017964074,2472.0,,0.0,365,904012.0,2476.745205479452,none_flagged
+2024,335,889981.0,2656.6597014925374,2619.0,2.6153700607380426,2.615370060738053,366,933596.0,2550.808743169399,none_flagged
+2025,334,981494.0,2938.604790419162,2928.0,10.612766428768605,13.505699605300741,365,1029510.0,2820.5753424657532,none_flagged
+2026,327,1177167.0,3599.8990825688074,3591.0,22.503682506258983,39.04866187098568,327,1177167.0,3599.8990825688074,possibly_affected_by_measurement_change (unconfirmed hypothesis; coincides with Jan 2026 directional break & overnight jump)

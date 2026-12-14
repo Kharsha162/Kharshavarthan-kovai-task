@@ -1,0 +1,5 @@
+column,total_rows,raw_missing_before,raw_missing_before_pct,outage_and_boundary_set_nan,missing_after_outage_mask,missing_after_outage_mask_pct,imputed_count_eda,missing_after_eda,missing_after_eda_pct,remaining_dst_nonexistent,remaining_large_outage_gap
+Date,34320,0,0.0,0,0,0.0,0,0,0.0,0,0
+Total,34320,15,0.0437,135,150,0.4371,11,139,0.405,4,135
+East,34320,15,0.0437,135,150,0.4371,11,139,0.405,4,135
+West,34320,15,0.0437,135,150,0.4371,11,139,0.405,4,135

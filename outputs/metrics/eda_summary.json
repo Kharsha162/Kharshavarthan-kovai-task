@@ -1,0 +1,952 @@
+{
+  "overview": {
+    "historical_start": "2023-01-01 00:00:00",
+    "historical_end": "2026-11-30 23:00:00",
+    "valid_hourly_observations": 34181,
+    "valid_hourly_observations_excl_fallback": 34177,
+    "valid_daily_observations": 1423,
+    "excluded_incomplete_days": 7,
+    "excluded_dates": [
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-14",
+      "2026-11-15",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18"
+    ],
+    "total_crossings_valid_days": 4044285.0,
+    "mean_daily_crossings": 2842.1,
+    "median_daily_crossings": 2726.0,
+    "std_daily_crossings": 1309.1,
+    "max_daily_crossings": 6755.0,
+    "max_daily_date": "2026-07-06",
+    "min_daily_crossings": 105.0,
+    "min_daily_date": "2023-12-25"
+  },
+  "seasonal_analysis": {
+    "busiest_month": "July",
+    "busiest_month_mean_daily": 4062.0,
+    "quietest_month": "December",
+    "quietest_month_mean_daily": 1407.9,
+    "busiest_vs_quietest_month_pct_higher": 188.52,
+    "busiest_vs_quietest_month_ratio": 2.89,
+    "busiest_season": "Summer",
+    "quietest_season": "Winter",
+    "busiest_vs_quietest_season_pct_higher": 133.43,
+    "by_season": {
+      "Fall": {
+        "valid_days": 357,
+        "mean_daily": 2791.3,
+        "median_daily": 2723.0
+      },
+      "Spring": {
+        "valid_days": 368,
+        "mean_daily": 2859.1,
+        "median_daily": 2721.0
+      },
+      "Summer": {
+        "valid_days": 368,
+        "mean_daily": 3917.9,
+        "median_daily": 3946.5
+      },
+      "Winter": {
+        "valid_days": 330,
+        "mean_daily": 1678.4,
+        "median_daily": 1647.5
+      }
+    },
+    "by_calendar_month": {
+      "January": {
+        "valid_days": 124,
+        "mean_daily": 1742.5,
+        "median_daily": 1750.0
+      },
+      "February": {
+        "valid_days": 113,
+        "mean_daily": 1830.7,
+        "median_daily": 1765.0
+      },
+      "March": {
+        "valid_days": 124,
+        "mean_daily": 2228.7,
+        "median_daily": 2288.5
+      },
+      "April": {
+        "valid_days": 120,
+        "mean_daily": 2824.3,
+        "median_daily": 2860.0
+      },
+      "May": {
+        "valid_days": 124,
+        "mean_daily": 3523.1,
+        "median_daily": 3720.5
+      },
+      "June": {
+        "valid_days": 120,
+        "mean_daily": 3891.4,
+        "median_daily": 3999.0
+      },
+      "July": {
+        "valid_days": 124,
+        "mean_daily": 4062.0,
+        "median_daily": 4061.5
+      },
+      "August": {
+        "valid_days": 124,
+        "mean_daily": 3799.5,
+        "median_daily": 3727.5
+      },
+      "September": {
+        "valid_days": 120,
+        "mean_daily": 3429.2,
+        "median_daily": 3459.5
+      },
+      "October": {
+        "valid_days": 124,
+        "mean_daily": 2890.6,
+        "median_daily": 2892.0
+      },
+      "November": {
+        "valid_days": 113,
+        "mean_daily": 2004.8,
+        "median_daily": 2064.0
+      },
+      "December": {
+        "valid_days": 93,
+        "mean_daily": 1407.9,
+        "median_daily": 1370.0
+      }
+    }
+  },
+  "year_over_year_analysis": {
+    "comparison_window": "January 1 \u2013 November 30 (equivalent calendar period across 2023\u20132026)",
+    "note": "2026 ends Nov 30 (and excludes 7 outage days Nov 12\u201318), so Jan\u2013Nov mean daily traffic provides the fair calendar benchmark. However, 2026 growth (+22.5% YoY) is flagged as possibly affected by a measurement change (hypothesis, not confirmed) because it coincides with a persistent directional share shift and a sharp increase in 01:00\u201304:00 overnight counts.",
+    "by_year_jan_nov": [
+      {
+        "year": 2023,
+        "valid_days": 334,
+        "total_crossings": 864709.0,
+        "mean_daily": 2588.9,
+        "median_daily": 2472.0,
+        "yoy_pct_change": null,
+        "cumulative_pct_change_vs_2023": 0.0,
+        "measurement_caveat": "none_flagged"
+      },
+      {
+        "year": 2024,
+        "valid_days": 335,
+        "total_crossings": 889981.0,
+        "mean_daily": 2656.7,
+        "median_daily": 2619.0,
+        "yoy_pct_change": 2.62,
+        "cumulative_pct_change_vs_2023": 2.62,
+        "measurement_caveat": "none_flagged"
+      },
+      {
+        "year": 2025,
+        "valid_days": 334,
+        "total_crossings": 981494.0,
+        "mean_daily": 2938.6,
+        "median_daily": 2928.0,
+        "yoy_pct_change": 10.61,
+        "cumulative_pct_change_vs_2023": 13.51,
+        "measurement_caveat": "none_flagged"
+      },
+      {
+        "year": 2026,
+        "valid_days": 327,
+        "total_crossings": 1177167.0,
+        "mean_daily": 3599.9,
+        "median_daily": 3591.0,
+        "yoy_pct_change": 22.5,
+        "cumulative_pct_change_vs_2023": 39.05,
+        "measurement_caveat": "possibly_affected_by_measurement_change (unconfirmed hypothesis; coincides with Jan 2026 directional break & overnight jump)"
+      }
+    ]
+  },
+  "weekday_vs_weekend_analysis": {
+    "weekday_mean_daily": 3158.7,
+    "weekend_mean_daily": 2051.7,
+    "weekday_median_daily": 3159.0,
+    "weekend_median_daily": 2014.0,
+    "weekday_vs_weekend_mean_pct_higher": 53.95,
+    "weekday_vs_weekend_median_pct_higher": 56.85,
+    "busiest_day_of_week": "Tuesday",
+    "busiest_day_mean": 3508.8,
+    "quietest_day_of_week": "Sunday",
+    "quietest_day_mean": 1920.5,
+    "statistical_tests": {
+      "mann_whitney_u": {
+        "statistic": 306307.5,
+        "p_value": 7.783738655353006e-46
+      },
+      "welch_t_test": {
+        "statistic": 17.109,
+        "p_value": 3.221175493048438e-57
+      },
+      "paired_weekly_wilcoxon": {
+        "n_paired_weeks": 203,
+        "pct_weeks_weekday_exceeds_weekend": 97.54,
+        "statistic": 99.0,
+        "p_value": 1.9968658976059686e-34
+      },
+      "assumptions_and_limitations": "Daily counts are right-skewed with unequal variances and strong positive serial autocorrelation, which violates independence assumptions of standard daily two-sample tests and makes raw daily p-values optimistic. Pairing weekday vs. weekend means within each of 203 ISO weeks (Wilcoxon p=2.00e-34; weekdays higher in 97.54% of weeks) confirms the effect is robust to seasonal confounding."
+    }
+  },
+  "hourly_analysis": {
+    "excluded_dst_fall_back_rows": 4,
+    "overall_peak_hour": 17,
+    "overall_peak_mean": 342.3,
+    "overall_quietest_hour": 3,
+    "overall_quietest_mean": 6.14,
+    "weekday_am_peak_hour": 8,
+    "weekday_am_peak_mean": 370.6,
+    "weekday_pm_peak_hour": 17,
+    "weekday_pm_peak_mean": 420.8,
+    "weekend_peak_hour": 14,
+    "weekend_peak_mean": 190.2
+  },
+  "heatmap_analysis": {
+    "busiest_weekday_hour": {
+      "day": "Tuesday",
+      "hour": 17,
+      "mean_crossings": 494.6
+    },
+    "quietest_weekday_hour": {
+      "day": "Wednesday",
+      "hour": 2,
+      "mean_crossings": 5.67
+    }
+  },
+  "directional_analysis": {
+    "detected_break_dates": [
+      "2025-07-01",
+      "2026-01-17"
+    ],
+    "breaks_detail": [
+      {
+        "break_date": "2025-07-01",
+        "east_share_28d_median_before": 0.3527,
+        "east_share_28d_median_after": 0.7059,
+        "east_share_jump_28d": 0.3531,
+        "exceeds_015_threshold": true,
+        "cur_4w_before_n": 19,
+        "cur_4w_before_mean": 4719.7,
+        "cur_4w_before_median": 4754.0,
+        "cur_4w_after_n": 19,
+        "cur_4w_after_mean": 4360.5,
+        "cur_4w_after_median": 4509.0,
+        "yoy_comparison_available": true,
+        "prev_yr_4w_before_n": 19,
+        "prev_yr_4w_before_mean": 3656.4,
+        "prev_yr_4w_after_n": 19,
+        "prev_yr_4w_after_mean": 3983.4,
+        "yoy_ratio_before_mean": 1.2908,
+        "yoy_ratio_after_mean": 1.0947,
+        "ratio_of_yoy_ratios_mean": 0.8481,
+        "seasonally_adjusted_step_pct_mean": -15.19,
+        "ratio_of_yoy_ratios_median": 0.862,
+        "seasonally_adjusted_step_pct_median": -13.8,
+        "total_steps_materially_yoy": true
+      },
+      {
+        "break_date": "2026-01-17",
+        "east_share_28d_median_before": 0.6874,
+        "east_share_28d_median_after": 0.5605,
+        "east_share_jump_28d": -0.1269,
+        "exceeds_015_threshold": false,
+        "cur_4w_before_n": 17,
+        "cur_4w_before_mean": 1974.3,
+        "cur_4w_before_median": 1826.0,
+        "cur_4w_after_n": 19,
+        "cur_4w_after_mean": 3044.5,
+        "cur_4w_after_median": 2994.0,
+        "yoy_comparison_available": true,
+        "prev_yr_4w_before_n": 17,
+        "prev_yr_4w_before_mean": 1910.7,
+        "prev_yr_4w_after_n": 19,
+        "prev_yr_4w_after_mean": 1873.4,
+        "yoy_ratio_before_mean": 1.0333,
+        "yoy_ratio_after_mean": 1.6251,
+        "ratio_of_yoy_ratios_mean": 1.5728,
+        "seasonally_adjusted_step_pct_mean": 57.28,
+        "ratio_of_yoy_ratios_median": 1.7615,
+        "seasonally_adjusted_step_pct_median": 76.15,
+        "total_steps_materially_yoy": true
+      }
+    ],
+    "within_regime_metrics": {
+      "regime_1": {
+        "start_date": "2023-01-01",
+        "end_date": "2025-06-30",
+        "valid_hours": 21883,
+        "east_share_pct": 36.59,
+        "west_share_pct": 63.41,
+        "weekday_am_peak_east_mean": 116.5,
+        "weekday_am_peak_west_mean": 208.8,
+        "weekday_pm_peak_east_mean": 106.2,
+        "weekday_pm_peak_west_mean": 303.9
+      },
+      "regime_2": {
+        "start_date": "2025-07-01",
+        "end_date": "2026-01-16",
+        "valid_hours": 4799,
+        "east_share_pct": 71.01,
+        "west_share_pct": 28.99,
+        "weekday_am_peak_east_mean": 266.1,
+        "weekday_am_peak_west_mean": 209.0,
+        "weekday_pm_peak_east_mean": 225.4,
+        "weekday_pm_peak_west_mean": 60.8
+      },
+      "regime_3": {
+        "start_date": "2026-01-17",
+        "end_date": "2026-11-30",
+        "valid_hours": 7495,
+        "east_share_pct": 56.85,
+        "west_share_pct": 43.15,
+        "weekday_am_peak_east_mean": 107.9,
+        "weekday_am_peak_west_mean": 327.7,
+        "weekday_pm_peak_east_mean": 407.1,
+        "weekday_pm_peak_west_mean": 131.5
+      }
+    },
+    "caveat": "East/West shares undergo sharp structural shifts (likely counter reconfiguration or directional relabelling \u2014 hypothesis, not confirmed). Sidewalk shares and hourly patterns are reported strictly within each regime without assuming individual cyclist travel direction or intent."
+  },
+  "anomaly_and_holiday_analysis": {
+    "method": "Centered 28-day rolling median and MAD modified z-score (|z_mod| >= 3.5) computed separately within Weekday and Weekend series, with edge-case window guards and zero-MAD fallback.",
+    "leakage_warning": "Centered 28-day rolling statistics use future observations relative to each date and are strictly for retrospective EDA; they must NOT be used as forecasting features in Task 2.",
+    "total_anomalous_days": 29,
+    "high_anomaly_days": 9,
+    "low_anomaly_days": 20,
+    "anomalies_in_2026": 5,
+    "top_5_high_anomalies": [
+      {
+        "Date": "2023-03-18",
+        "day": "Saturday",
+        "Total": 2782.0,
+        "rolling_28d_median": 1454.0,
+        "modified_z": 13.37
+      },
+      {
+        "Date": "2025-03-01",
+        "day": "Saturday",
+        "Total": 2315.0,
+        "rolling_28d_median": 778.0,
+        "modified_z": 7.05
+      },
+      {
+        "Date": "2023-07-22",
+        "day": "Saturday",
+        "Total": 3479.0,
+        "rolling_28d_median": 2909.0,
+        "modified_z": 5.06
+      },
+      {
+        "Date": "2024-06-22",
+        "day": "Saturday",
+        "Total": 3463.0,
+        "rolling_28d_median": 2723.0,
+        "modified_z": 4.58
+      },
+      {
+        "Date": "2024-05-11",
+        "day": "Saturday",
+        "Total": 3482.0,
+        "rolling_28d_median": 1351.0,
+        "modified_z": 4.45
+      }
+    ],
+    "top_5_low_anomalies": [
+      {
+        "Date": "2026-09-13",
+        "day": "Sunday",
+        "Total": 1364.0,
+        "rolling_28d_median": 3168.0,
+        "modified_z": -6.37
+      },
+      {
+        "Date": "2024-04-06",
+        "day": "Saturday",
+        "Total": 1230.0,
+        "rolling_28d_median": 2334.0,
+        "modified_z": -6.31
+      },
+      {
+        "Date": "2024-08-24",
+        "day": "Saturday",
+        "Total": 1080.0,
+        "rolling_28d_median": 2766.0,
+        "modified_z": -6.08
+      },
+      {
+        "Date": "2025-07-04",
+        "day": "Friday",
+        "Total": 961.0,
+        "rolling_28d_median": 4509.0,
+        "modified_z": -5.92
+      },
+      {
+        "Date": "2023-06-18",
+        "day": "Sunday",
+        "Total": 1299.0,
+        "rolling_28d_median": 2802.0,
+        "modified_z": -5.12
+      }
+    ],
+    "thanksgiving_analysis": {
+      "years_evaluated": 4,
+      "mean_pct_change_vs_other_nov_thursdays": -75.22,
+      "by_year": [
+        {
+          "year": 2023,
+          "thanksgiving_date": "2023-11-23",
+          "thanksgiving_total": 718.0,
+          "other_nov_thursdays_n": 4,
+          "other_nov_thursdays_mean": 2304.0,
+          "other_nov_thursdays_median": 2307.0,
+          "pct_change_vs_other_nov_thursdays_mean": -68.84
+        },
+        {
+          "year": 2024,
+          "thanksgiving_date": "2024-11-28",
+          "thanksgiving_total": 631.0,
+          "other_nov_thursdays_n": 3,
+          "other_nov_thursdays_mean": 2643.3,
+          "other_nov_thursdays_median": 2382.0,
+          "pct_change_vs_other_nov_thursdays_mean": -76.13
+        },
+        {
+          "year": 2025,
+          "thanksgiving_date": "2025-11-27",
+          "thanksgiving_total": 541.0,
+          "other_nov_thursdays_n": 3,
+          "other_nov_thursdays_mean": 2240.3,
+          "other_nov_thursdays_median": 1863.0,
+          "pct_change_vs_other_nov_thursdays_mean": -75.85
+        },
+        {
+          "year": 2026,
+          "thanksgiving_date": "2026-11-26",
+          "thanksgiving_total": 765.0,
+          "other_nov_thursdays_n": 2,
+          "other_nov_thursdays_mean": 3835.0,
+          "other_nov_thursdays_median": 3835.0,
+          "pct_change_vs_other_nov_thursdays_mean": -80.05
+        }
+      ],
+      "interpretation": "Observed data consistently shows substantially lower crossings on Thanksgiving compared to non-holiday November Thursdays in the same year. This reflects an observed holiday-day drop; specific causal drivers (e.g., commute suspension vs. weather) cannot be isolated from counter data alone."
+    }
+  },
+  "overnight_traffic_analysis": {
+    "hours_included": "01:00\u201304:00 local time (excluding DST fall-back 01:00 AM combined hours and NaNs)",
+    "by_year": {
+      "2023": {
+        "valid_overnight_hours": 1458,
+        "mean_hourly_total": 4.44,
+        "median_hourly_total": 3.0
+      },
+      "2024": {
+        "valid_overnight_hours": 1462,
+        "mean_hourly_total": 4.37,
+        "median_hourly_total": 3.0
+      },
+      "2025": {
+        "valid_overnight_hours": 1458,
+        "mean_hourly_total": 6.25,
+        "median_hourly_total": 5.0
+      },
+      "2026": {
+        "valid_overnight_hours": 1310,
+        "mean_hourly_total": 18.71,
+        "median_hourly_total": 17.0
+      }
+    },
+    "year_2026_vs_2025_ratio": 2.99,
+    "by_detected_break": [
+      {
+        "break_date": "2025-07-01",
+        "pre_break_mean_hourly": 4.4,
+        "post_break_mean_hourly": 14.9,
+        "post_to_pre_ratio": 3.38
+      },
+      {
+        "break_date": "2026-01-17",
+        "pre_break_mean_hourly": 5.01,
+        "post_break_mean_hourly": 19.45,
+        "post_to_pre_ratio": 3.88
+      }
+    ],
+    "monthly_results": [
+      {
+        "year_month": "2023-01",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 2.77,
+        "median_hourly_total": 2.0
+      },
+      {
+        "year_month": "2023-02",
+        "valid_overnight_hours": 112,
+        "mean_hourly_total": 2.71,
+        "median_hourly_total": 2.0
+      },
+      {
+        "year_month": "2023-03",
+        "valid_overnight_hours": 123,
+        "mean_hourly_total": 3.04,
+        "median_hourly_total": 3.0
+      },
+      {
+        "year_month": "2023-04",
+        "valid_overnight_hours": 120,
+        "mean_hourly_total": 3.65,
+        "median_hourly_total": 2.5
+      },
+      {
+        "year_month": "2023-05",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 4.8,
+        "median_hourly_total": 4.0
+      },
+      {
+        "year_month": "2023-06",
+        "valid_overnight_hours": 120,
+        "mean_hourly_total": 5.62,
+        "median_hourly_total": 4.5
+      },
+      {
+        "year_month": "2023-07",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 6.94,
+        "median_hourly_total": 6.0
+      },
+      {
+        "year_month": "2023-08",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 6.86,
+        "median_hourly_total": 6.0
+      },
+      {
+        "year_month": "2023-09",
+        "valid_overnight_hours": 120,
+        "mean_hourly_total": 5.58,
+        "median_hourly_total": 5.0
+      },
+      {
+        "year_month": "2023-10",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 4.98,
+        "median_hourly_total": 4.0
+      },
+      {
+        "year_month": "2023-11",
+        "valid_overnight_hours": 119,
+        "mean_hourly_total": 3.32,
+        "median_hourly_total": 3.0
+      },
+      {
+        "year_month": "2023-12",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 2.9,
+        "median_hourly_total": 2.0
+      },
+      {
+        "year_month": "2024-01",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 2.77,
+        "median_hourly_total": 2.0
+      },
+      {
+        "year_month": "2024-02",
+        "valid_overnight_hours": 116,
+        "mean_hourly_total": 2.85,
+        "median_hourly_total": 3.0
+      },
+      {
+        "year_month": "2024-03",
+        "valid_overnight_hours": 123,
+        "mean_hourly_total": 2.54,
+        "median_hourly_total": 2.0
+      },
+      {
+        "year_month": "2024-04",
+        "valid_overnight_hours": 120,
+        "mean_hourly_total": 3.14,
+        "median_hourly_total": 2.0
+      },
+      {
+        "year_month": "2024-05",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 4.72,
+        "median_hourly_total": 4.0
+      },
+      {
+        "year_month": "2024-06",
+        "valid_overnight_hours": 120,
+        "mean_hourly_total": 5.69,
+        "median_hourly_total": 5.0
+      },
+      {
+        "year_month": "2024-07",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 6.36,
+        "median_hourly_total": 5.0
+      },
+      {
+        "year_month": "2024-08",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 6.09,
+        "median_hourly_total": 5.0
+      },
+      {
+        "year_month": "2024-09",
+        "valid_overnight_hours": 120,
+        "mean_hourly_total": 6.23,
+        "median_hourly_total": 6.0
+      },
+      {
+        "year_month": "2024-10",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 4.74,
+        "median_hourly_total": 4.0
+      },
+      {
+        "year_month": "2024-11",
+        "valid_overnight_hours": 119,
+        "mean_hourly_total": 3.68,
+        "median_hourly_total": 3.0
+      },
+      {
+        "year_month": "2024-12",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 3.54,
+        "median_hourly_total": 3.0
+      },
+      {
+        "year_month": "2025-01",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 3.75,
+        "median_hourly_total": 3.0
+      },
+      {
+        "year_month": "2025-02",
+        "valid_overnight_hours": 112,
+        "mean_hourly_total": 2.46,
+        "median_hourly_total": 2.0
+      },
+      {
+        "year_month": "2025-03",
+        "valid_overnight_hours": 123,
+        "mean_hourly_total": 3.65,
+        "median_hourly_total": 3.0
+      },
+      {
+        "year_month": "2025-04",
+        "valid_overnight_hours": 120,
+        "mean_hourly_total": 4.47,
+        "median_hourly_total": 4.0
+      },
+      {
+        "year_month": "2025-05",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 4.85,
+        "median_hourly_total": 3.5
+      },
+      {
+        "year_month": "2025-06",
+        "valid_overnight_hours": 120,
+        "mean_hourly_total": 6.99,
+        "median_hourly_total": 6.0
+      },
+      {
+        "year_month": "2025-07",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 8.23,
+        "median_hourly_total": 6.0
+      },
+      {
+        "year_month": "2025-08",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 9.0,
+        "median_hourly_total": 7.0
+      },
+      {
+        "year_month": "2025-09",
+        "valid_overnight_hours": 120,
+        "mean_hourly_total": 8.9,
+        "median_hourly_total": 8.0
+      },
+      {
+        "year_month": "2025-10",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 9.77,
+        "median_hourly_total": 9.0
+      },
+      {
+        "year_month": "2025-11",
+        "valid_overnight_hours": 119,
+        "mean_hourly_total": 8.65,
+        "median_hourly_total": 8.0
+      },
+      {
+        "year_month": "2025-12",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 4.08,
+        "median_hourly_total": 3.0
+      },
+      {
+        "year_month": "2026-01",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 9.61,
+        "median_hourly_total": 8.0
+      },
+      {
+        "year_month": "2026-02",
+        "valid_overnight_hours": 112,
+        "mean_hourly_total": 19.32,
+        "median_hourly_total": 15.0
+      },
+      {
+        "year_month": "2026-03",
+        "valid_overnight_hours": 123,
+        "mean_hourly_total": 23.67,
+        "median_hourly_total": 20.0
+      },
+      {
+        "year_month": "2026-04",
+        "valid_overnight_hours": 120,
+        "mean_hourly_total": 13.22,
+        "median_hourly_total": 12.0
+      },
+      {
+        "year_month": "2026-05",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 13.06,
+        "median_hourly_total": 13.0
+      },
+      {
+        "year_month": "2026-06",
+        "valid_overnight_hours": 120,
+        "mean_hourly_total": 18.07,
+        "median_hourly_total": 17.0
+      },
+      {
+        "year_month": "2026-07",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 22.58,
+        "median_hourly_total": 20.0
+      },
+      {
+        "year_month": "2026-08",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 20.31,
+        "median_hourly_total": 18.0
+      },
+      {
+        "year_month": "2026-09",
+        "valid_overnight_hours": 120,
+        "mean_hourly_total": 23.17,
+        "median_hourly_total": 22.5
+      },
+      {
+        "year_month": "2026-10",
+        "valid_overnight_hours": 124,
+        "mean_hourly_total": 21.97,
+        "median_hourly_total": 21.0
+      },
+      {
+        "year_month": "2026-11",
+        "valid_overnight_hours": 95,
+        "mean_hourly_total": 21.55,
+        "median_hourly_total": 22.0
+      }
+    ],
+    "interpretation": "Mean overnight (01:00\u201304:00) traffic increased sharply in 2026 (18.71/hr vs. 6.25/hr in 2025; 2.99x), stepping up abruptly starting in January\u2013February 2026 alongside the second directional regime break. This observed jump is consistent with the hypothesis of a counter measurement/sensitivity change or expanded mode capture (e.g., e-scooters/pedestrians), but a measurement change is NOT confirmed without independent SDOT hardware/calibration records."
+  },
+  "time_series_seasonality": {
+    "n_valid_days": 1423,
+    "approx_95pct_conf_bound": 0.052,
+    "acf_raw_all": [
+      1.0,
+      0.767,
+      0.5457,
+      0.4095,
+      0.3984,
+      0.5113,
+      0.6686,
+      0.7536,
+      0.6592,
+      0.4887,
+      0.369,
+      0.3689,
+      0.4911,
+      0.651,
+      0.7376,
+      0.633,
+      0.4656,
+      0.3454,
+      0.3436,
+      0.4633,
+      0.6227,
+      0.7142,
+      0.6115,
+      0.4424,
+      0.3311,
+      0.3222,
+      0.444,
+      0.5991,
+      0.6825,
+      0.5855,
+      0.4176,
+      0.2984,
+      0.3005,
+      0.4199,
+      0.5769,
+      0.6525
+    ],
+    "acf_detrended_all": [
+      1.0,
+      0.4455,
+      -0.0794,
+      -0.403,
+      -0.4273,
+      -0.154,
+      0.228,
+      0.4362,
+      0.2152,
+      -0.1876,
+      -0.4693,
+      -0.465,
+      -0.164,
+      0.2343,
+      0.4752,
+      0.2604,
+      -0.1232,
+      -0.4011,
+      -0.3966,
+      -0.1053,
+      0.2819,
+      0.5115,
+      0.276,
+      -0.1219,
+      -0.383,
+      -0.4015,
+      -0.1055,
+      0.2743,
+      0.4844,
+      0.2632,
+      -0.1289,
+      -0.4069,
+      -0.3962,
+      -0.1027,
+      0.2871,
+      0.483
+    ],
+    "pacf_raw_all": [
+      1.0,
+      0.7673,
+      -0.1054,
+      0.0675,
+      0.2093,
+      0.3348,
+      0.3526,
+      0.2677,
+      -0.0494,
+      -0.0815,
+      -0.0371,
+      0.0315,
+      0.1268,
+      0.1766,
+      0.1715,
+      -0.091,
+      -0.0495,
+      -0.0471,
+      -0.0082,
+      0.0479,
+      0.1033,
+      0.1485,
+      -0.0749,
+      -0.0388,
+      -0.0008,
+      -0.0501,
+      0.0334,
+      0.0452,
+      0.0821,
+      -0.0535,
+      -0.0484,
+      -0.0391,
+      -0.0005,
+      0.0077,
+      0.0473,
+      0.045
+    ],
+    "weekly_lags_raw_acf": {
+      "lag_7": 0.7536,
+      "lag_14": 0.7376,
+      "lag_21": 0.7142,
+      "lag_28": 0.6825
+    },
+    "weekly_lags_detrended_acf": {
+      "lag_7": 0.4362,
+      "lag_14": 0.4752,
+      "lag_21": 0.5115,
+      "lag_28": 0.4844
+    },
+    "key_lags_raw_acf": {
+      "lag_1": 0.767,
+      "lag_2": 0.5457,
+      "lag_3": 0.4095,
+      "lag_6": 0.6686,
+      "lag_7": 0.7536,
+      "lag_8": 0.6592,
+      "lag_14": 0.7376,
+      "lag_21": 0.7142,
+      "lag_28": 0.6825
+    },
+    "key_lags_detrended_acf": {
+      "lag_1": 0.4455,
+      "lag_2": -0.0794,
+      "lag_3": -0.403,
+      "lag_6": 0.228,
+      "lag_7": 0.4362,
+      "lag_8": 0.2152,
+      "lag_14": 0.4752,
+      "lag_21": 0.5115,
+      "lag_28": 0.4844
+    },
+    "key_lags_pacf": {
+      "lag_1": 0.7673,
+      "lag_2": -0.1054,
+      "lag_3": 0.0675,
+      "lag_6": 0.3526,
+      "lag_7": 0.2677,
+      "lag_8": -0.0494,
+      "lag_14": 0.1715,
+      "lag_21": 0.1485,
+      "lag_28": 0.0821
+    },
+    "task2_implication": "Raw daily ACF remains high across weekly multiples (lag 7=0.754, lag 14=0.738, lag 21=0.714, lag 28=0.682), reflecting both smooth annual seasonality/trend and weekly repetition. After removing the 28-day centered trend, detrended ACF isolates pure weekly periodicity (lag 7=0.436, lag 14=0.475, lag 21=0.511, lag 28=0.484, all well above the 95% CI bound +/-0.052). This justifies a 7-day seasonal naive baseline and multi-week lag features (lags 7, 14, 21, 28) plus day-of-week encodings for Task 2."
+  },
+  "data_quality_impact": {
+    "non_outage_observed_sum": 4048761.0,
+    "non_outage_cleaned_sum": 4049847.0,
+    "total_trips_added_by_imputation": 1086.0,
+    "imputation_share_of_total_volume_pct": 0.0268,
+    "observed_hourly_mean_non_outage": 118.49,
+    "cleaned_hourly_mean_non_outage": 118.48,
+    "imputed_hours_count": 11,
+    "imputed_days_details": [
+      {
+        "date": "2023-04-18",
+        "missing_hours_imputed": 11,
+        "observed_partial_day_total": 1215.0,
+        "cleaned_full_day_total": 2301.0,
+        "added_imputed_trips": 1086.0,
+        "pct_of_day_imputed": 47.2
+      }
+    ],
+    "excluded_outage_hours_count": 135,
+    "excluded_outage_days_count": 7,
+    "limitations": "Imputation adds only 1,086 crossings (0.0268% of historical volume across 11 hours), leaving overall averages virtually unchanged. However, the 135-hour (7-day) November 2026 outage reduces November 2026 sample size from 30 to 23 valid days and must be handled fold-locally in Task 2."
+  }
+}
